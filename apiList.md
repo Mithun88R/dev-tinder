@@ -12,10 +12,12 @@ profileRouter
 - PATCH/profile/edit
 - PATCH/profile/password
 
-requestRouter
+connectionRequestRouter
 
-- POST/request/send/interested/:userId
-- POST/request/send/ignored/:userId
+- POST/request/send/:status/:toUserId
+
+  # Status contain ignored or interested
+
 - POST/request/receive/accept/:requestId
 - POST/request/receive/reject/:requestId
 

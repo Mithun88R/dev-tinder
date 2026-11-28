@@ -6,7 +6,7 @@ const authUser = async (req, res, next) => {
     const { token } = req.cookies;
     console.log("token :", token);
     if (!token) {
-      throw new Error("Invalid Token");
+      return res.status(401).send("Please Login...");
     }
     // console.log("jwt_code", process.env.JWT_SECRET_CODE);
     const decodedObj = await jwt.verify(token, "$devTinder$");
