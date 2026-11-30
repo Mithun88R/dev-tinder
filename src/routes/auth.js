@@ -26,8 +26,14 @@ authRouter.post("/signup", async (req, res) => {
       password: passwordHash,
     });
 
-    await user.save();
-    res.send("User Signed up successfully");
+    const savedUser = await user.save();
+
+    const tokens = await savedUser.getJwt();
+
+    res.cookie("token", tokens, {
+      expires: new Date(Date.now() + 8 * 3600000),
+    });
+    res.send({ message: "User Signed up successfully", data: savedUser });
   } catch (err) {
     res.status(400).send("Error : " + err.message);
   }
