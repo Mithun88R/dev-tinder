@@ -9,7 +9,7 @@ const authUser = async (req, res, next) => {
       return res.status(401).send("Please Login...");
     }
     // console.log("jwt_code", process.env.JWT_SECRET_CODE);
-    const decodedObj = await jwt.verify(token, "$devTinder$");
+    const decodedObj = await jwt.verify(token, process.env.JWT_SECRET_CODE);
 
     if (!decodedObj) {
       throw new Error("Not Valid");

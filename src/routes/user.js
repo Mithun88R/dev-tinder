@@ -75,7 +75,7 @@ router.get("/user/feed", authUser, async (req, res) => {
     // Exclude logged-in user as well
     hideUsersFromFeed.add(loggedInUser._id.toString());
 
-    console.log("hideUsersFromFeed", hideUsersFromFeed);
+    //console.log("hideUsersFromFeed", hideUsersFromFeed);
 
     const user = await userModel
       .find({
@@ -84,6 +84,7 @@ router.get("/user/feed", authUser, async (req, res) => {
       .select("firstName lastName city gender userImage skills")
       .skip(skip)
       .limit(limit);
+    console.log("feed users", user);
 
     res.send(user);
   } catch (err) {

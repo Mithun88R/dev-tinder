@@ -5,6 +5,7 @@ const router = express.Router();
 const { authUser } = require("../middleware/auth");
 const ConnectionRequest = require("../models/connectionRequest");
 const userModel = require("../models/user");
+const sendEmail = require("../utils/sendEmail");
 
 router.post("/request/send/:status/:toUserId", authUser, async (req, res) => {
   try {
@@ -47,14 +48,38 @@ router.post("/request/send/:status/:toUserId", authUser, async (req, res) => {
       status,
     });
 
+    console.log("STEP 1: Before saving");
+
     const data = await connectionRequest.save();
-    res.json({
-      message: `${req?.user?.firstName} ${status} ${checkToUserId?.firstName} `,
+
+    console.log("STEP 2: Saved successfully");
+    console.log("Saved Data:", data);
+
+    // const emailResponse = await sendEmail.run();s
+
+    // console.log("Email Response", emailResponse);
+
+    const responseData = {
+      message: `${req?.user?.firstName} ${status} ${checkToUserId?.firstName}`,
       data,
-    });
+    };
+
+    // res.json({
+    //   message: `${req?.user?.firstName} ${status} ${checkToUserId?.firstName} `,
+    //   data,
+    // });
+
+    // console.log("STEP 3: Response prepared");
+    // console.log("Response Data:", responseData);
+
+    return res.status(200).json(responseData);
+
     //res.send(user.firstName + " is been connected");
   } catch (err) {
     res.status(400).send("Error : " + err.message);
+    console.log("Status:", err?.response?.status);
+    console.log("Response:", err?.response?.data);
+    console.log("Message:", err.message);
   }
 
   //res.send("cookies check");

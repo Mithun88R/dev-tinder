@@ -2,6 +2,7 @@ const express = require("express");
 const { connectDB } = require("./config/database");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
+require("dotenv").config();
 
 const app = express();
 app.use(
@@ -54,8 +55,8 @@ app.use("/", userRouter);
 connectDB()
   .then(() => {
     console.log("DataBase Connected Successfully");
-    app.listen(5555, () => {
-      console.log("Server is running successfully in port 5555");
+    app.listen(process.env.PORT, () => {
+      console.log(`Server is running successfully in port ${process.env.PORT}`);
     });
   })
   .catch((err) => {
