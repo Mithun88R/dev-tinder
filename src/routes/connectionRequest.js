@@ -55,9 +55,12 @@ router.post("/request/send/:status/:toUserId", authUser, async (req, res) => {
     console.log("STEP 2: Saved successfully");
     console.log("Saved Data:", data);
 
-    // const emailResponse = await sendEmail.run();s
+    const emailResponse = await sendEmail.run(
+      "A New Friend Request",
+      `${req?.user?.firstName} ${status} ${checkToUserId?.firstName}`,
+    );
 
-    // console.log("Email Response", emailResponse);
+    console.log("Email Response", emailResponse);
 
     const responseData = {
       message: `${req?.user?.firstName} ${status} ${checkToUserId?.firstName}`,
