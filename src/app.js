@@ -2,11 +2,14 @@ const express = require("express");
 const { connectDB } = require("./config/database");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
+const http = require("http");
 
 require("dotenv").config();
 require("./utils/cronJob");
+const { initializeSocket } = require("./utils/socket");
 
 const app = express();
+
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -20,11 +23,17 @@ const authRouter = require("./routes/auth");
 const profileRouter = require("./routes/profile");
 const requestRouter = require("./routes/connectionRequest");
 const userRouter = require("./routes/user");
+const chatRouter = require("./routes/chat");
 
 app.use("/", authRouter);
 app.use("/", profileRouter);
 app.use("/", requestRouter);
 app.use("/", userRouter);
+app.use("/", chatRouter);
+
+const server = http.createServer(app);
+
+initializeSocket(server);
 
 // app.get("/getallusers", async (req, res) => {
 //   try {
@@ -57,7 +66,7 @@ app.use("/", userRouter);
 connectDB()
   .then(() => {
     console.log("DataBase Connected Successfully");
-    app.listen(process.env.PORT, () => {
+    server.listen(process.env.PORT, () => {
       console.log(`Server is running successfully in port ${process.env.PORT}`);
     });
   })
